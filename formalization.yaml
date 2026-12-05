@@ -27,7 +27,7 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      First presented in this formalization and in google-deepmind/formal-conjectures#9000. The
+      First presented in this formalization; the statements are also proposed to formal-conjectures in google-deepmind/formal-conjectures#9000. The
       best exponent previously known for these k was 1/2.
   - title: "Some additive and multiplicative problems in number theory"
     authors:
@@ -96,7 +96,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "none"
-  notes: "Three agent referees checked each result; a formal-conjectures reviewer confirmed the statements match on PR #9000."
+  notes: "Separate AI agent referees (logic, sources, novelty) checked the mathematics before formalization. No human has reviewed this package; correctness of the Lean proof rests on the Lean kernel and Comparator."
 
 alignment:
   namespace: "Erdos866"
