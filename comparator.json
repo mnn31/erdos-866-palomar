@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos866.erdos_866.variants.lower_bound_prime_power",
+    "Erdos866.erdos_866.variants.lower_bound_explicit",
+    "Erdos866.erdos_866.variants.ten_witness_free_set",
+    "Erdos866.erdos_866.variants.g10_lower_bound_prime_power",
+    "Erdos866.erdos_866.variants.g10_lower_bound_explicit"
+  ],
+  "definition_names": [
+    "Erdos866.g",
+    "Erdos866.h"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

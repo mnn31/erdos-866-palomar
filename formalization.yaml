@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 866: lower exponents 2/3 for k = 7, 8 and 3/4 for k = 10, 11"
+  description: >-
+    For a set A of integers in [1, 2N] of size N + t, Erdős Problem 866 (Choi, Erdős and Szemerédi)
+    asks for the least t that forces k distinct integers with all pairwise sums in A. Writing g_k(N)
+    for this threshold (any signs) and h_k(N) for positive integers, this formalization proves
+    g_7, h_7, g_8, h_8 >= q(q-1)/2 + 1 and g_10, h_10, g_11, h_11 >= q^3 + q^2 + 1 for odd prime
+    powers q in the appropriate range of N, with explicit bounds of order N^(2/3) and N^(3/4) for all
+    large N via Bertrand's postulate. The constructions take all odd numbers in [1, 2N] together
+    with numbers congruent to 2 mod 4 indexed by a quadratic-form clique set over F_{q^3} (k = 7, 8)
+    or a trace-one subset of the norm-one subgroup of F_{q^5} (k = 10, 11).
+  authors:
+    - "Manan Gupta"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Manan Gupta"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "05D10"]
+
+sources:
+  - title: "Lower exponents 2/3 and 3/4 for sets avoiding all pairwise sums of k integers"
+    type: original-proof
+    relationship: other
+    note: >-
+      First presented in this formalization and in google-deepmind/formal-conjectures#9000. The
+      best exponent previously known for these k was 1/2.
+  - title: "Some additive and multiplicative problems in number theory"
+    authors:
+      - "S. L. G. Choi"
+      - "P. Erdős"
+      - "E. Szemerédi"
+    type: article
+    location: "Acta Arith. 27 (1975), Theorem 4"
+    relationship: background
+    note: "The k = 6 construction whose frame (odd numbers plus a structured set) is used here."
+  - title: "van Doorn, arXiv:2605.00040"
+    authors:
+      - "W. van Doorn"
+    type: preprint
+    id: "arXiv:2605.00040"
+    relationship: background
+    note: "Definitions of g_k and h_k and the chain g_k <= h_k <= g_{k+1}."
+  - title: "Peng, Tesoro and Timmons, arXiv:1311.2985"
+    authors:
+      - "X. Peng"
+      - "R. Tesoro"
+      - "C. Timmons"
+    type: preprint
+    id: "arXiv:1311.2985"
+    relationship: background
+    note: "Norm-one sets for generalized Sidon sets."
+  - title: "Erdős Problem 866"
+    authors:
+      - "T. Bloom"
+    type: web discussion
+    location: "https://www.erdosproblems.com/866"
+    relationship: background
+    note: "Statement of the problem."
+
+related_formalizations:
+  - id: "https://github.com/mnn31/erdos-lean/tree/6d565b2b8a2f2865492364e81f370280ffe6c1f3/ErdosLean"
+    relationship: supersedes
+    note: "The same proofs (Erdos866.lean, Erdos866G10.lean) on Lean 4.33.1."
+
+status:
+  scope: >-
+    Formalized: the five statements in Challenge.lean. Not formalized: the liminf versions, which
+    need the prime number theorem. Not claimed: the true order of g_k(N), which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus"]
+      framework: "Claude Code"
+      tool_setup: "AI agents found the constructions and wrote the Lean proofs; separate agent referees checked the mathematics and the literature."
+      cost:
+        wall_time: "about a day of agent runs"
+        spend_usd: "subscription-based"
+        hardware: "API-only, plus a local machine for Lean builds"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: "Manan Gupta directed the work, checked the build and axioms, and is responsible for this submission."
+
+fidelity:
+  divergences: "None known."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "none"
+  notes: "Three agent referees checked each result; a formal-conjectures reviewer confirmed the statements match on PR #9000."
+
+alignment:
+  namespace: "Erdos866"
+  statements:
+    - source: "k = 7, 8, prime power q"
+      lean: "Erdos866.erdos_866.variants.lower_bound_prime_power"
+      module: "Challenge"
+      status: "proved"
+      note: "g_7, h_7, g_8, h_8 >= q(q-1)/2 + 1."
+    - source: "k = 7, explicit"
+      lean: "Erdos866.erdos_866.variants.lower_bound_explicit"
+      module: "Challenge"
+      status: "proved"
+      note: "For N >= 62."
+    - source: "k = 10, witness-free set"
+      lean: "Erdos866.erdos_866.variants.ten_witness_free_set"
+      module: "Challenge"
+      status: "proved"
+      note: "No ten distinct integers with all pairwise sums in A."
+    - source: "k = 10, 11, prime power q"
+      lean: "Erdos866.erdos_866.variants.g10_lower_bound_prime_power"
+      module: "Challenge"
+      status: "proved"
+      note: "g_10, h_10, g_11, h_11 >= q^3 + q^2 + 1."
+    - source: "k = 10, 11, explicit"
+      lean: "Erdos866.erdos_866.variants.g10_lower_bound_explicit"
+      module: "Challenge"
+      status: "proved"
+      note: "For N >= 4802."
+
+acknowledgements: "Built on Mathlib. The definitions and statements follow the formal-conjectures project."
